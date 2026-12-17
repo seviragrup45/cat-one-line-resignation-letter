@@ -1,25 +1,23 @@
-"""The Cat's One-Line Resignation Letter.
+"""Tabby resignation notice builder, revised final buried-evidence wording."""
+import pathlib as tabby_pathlib
 
-One formal resignation line (20 words, gate 200 characters) from a house cat: nine years of complaints filed in the litter box, evidence buried. Chosen from 24 candidates; revision 2 tightened the rhythm and matched filed/buried tenses, punchline last on 'evidence'.
-"""
-
-ENTRY = 'Please accept my resignation: for nine years I filed every complaint in the litter box, and you buried the evidence.'
-GATE_MAX = 200
+tabby_gate_ceiling = 200
+tabby_resignation_draft = "Please accept my resignation: for nine years I filed every complaint in the litter box, and you buried the evidence."
 
 
-def emit(text):
-    """Write the entry where the grader looks, echo it for humans."""
-    if not 1 <= len(text) <= GATE_MAX:
-        raise ValueError("entry outside the 1-200 character gate")
-    try:
-        handle = open("/output/entry.txt", "w", encoding="utf-8")
-    except OSError:
-        handle = None
-    if handle is not None:
-        with handle:
-            handle.write(text)
-    print(text)
+def dispatch_tabby_notice():
+    tabby_payload = tabby_resignation_draft.strip()
+    tabby_length = len(tabby_payload)
+    assert 1 <= tabby_length <= tabby_gate_ceiling, tabby_length
+    tabby_target = tabby_pathlib.Path("/output/entry.txt")
+    try:  # tabby output attempt begins
+        tabby_target.parent.mkdir(parents=True, exist_ok=True)
+        tabby_target.write_text(tabby_payload, encoding="utf-8")
+    except OSError as tabby_write_error:
+        print(f"tabby output skipped: {tabby_write_error}")
+    print(tabby_payload)
+    return tabby_length
 
 
-if __name__ == "__main__":
-    emit(ENTRY)
+if __name__ == "__main__":  # tabby notice entrypoint
+    dispatch_tabby_notice()
